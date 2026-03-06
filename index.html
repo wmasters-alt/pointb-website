@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pointB Marketing — AI-Powered Marketing Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:      #07091a;
+      --bg2:     #0c0f24;
+      --teal:    #00c4b4;
+      --cyan:    #29abe2;
+      --green:   #00a878;
+      --purple:  #8b35d6;
+      --violet:  #5b21b6;
+      --navy:    #1a2980;
+      --white:   #ffffff;
+      --muted:   #7e8ba3;
+      --border:  rgba(255,255,255,0.07);
+      --card:    rgba(255,255,255,0.04);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+    /* ─── NAV ─────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 20px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .3s, border-color .3s;
+    }
+    nav.scrolled {
+      background: rgba(7,9,26,.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo img { height: 44px; }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #07091a; font-weight: 800; font-size: 14px;
+      padding: 12px 26px; border-radius: 8px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,196,180,.4); }
+
+    /* ─── HERO ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 140px 48px 100px;
+    }
+    .hero-inner { max-width: 860px; width: 100%; text-align: center; position: relative; z-index: 1; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .grid-lines {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    /* Brand-accurate diagonal shapes */
+    .diag {
+      position: absolute; opacity: .09;
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+    .diag-1 {
+      width: 55vw; height: 55vw; top: -10%; right: -5%;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      animation: dfloat1 12s ease-in-out infinite;
+    }
+    .diag-2 {
+      width: 45vw; height: 45vw; bottom: -15%; left: -5%;
+      background: linear-gradient(135deg, var(--purple), var(--navy));
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+      animation: dfloat2 14s ease-in-out infinite;
+    }
+    .diag-3 {
+      width: 30vw; height: 30vw; top: 30%; left: 20%;
+      background: var(--purple);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      opacity: .04;
+      animation: dfloat3 16s ease-in-out infinite;
+    }
+    .glow-a {
+      position: absolute; width: 700px; height: 700px;
+      top: 10%; right: 10%;
+      background: radial-gradient(circle, rgba(0,196,180,.07) 0%, transparent 65%);
+    }
+    .glow-b {
+      position: absolute; width: 600px; height: 600px;
+      bottom: 0%; left: 0%;
+      background: radial-gradient(circle, rgba(139,53,214,.07) 0%, transparent 65%);
+    }
+    @keyframes dfloat1 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-18px) rotate(2deg)} }
+    @keyframes dfloat2 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(18px) rotate(-2deg)} }
+    @keyframes dfloat3 { 0%,100%{transform:translateY(0) rotate(45deg)} 50%{transform:translateY(-12px) rotate(49deg)} }
+
+    .hero-text { }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,196,180,.1); border: 1px solid rgba(0,196,180,.25);
+      border-radius: 100px; padding: 8px 18px;
+      font-size: 13px; font-weight: 600; color: var(--teal); margin-bottom: 36px;
+    }
+    .pill-dot {
+      width: 6px; height: 6px; background: var(--teal); border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+    h1 {
+      font-size: clamp(44px, 7.5vw, 84px);
+      font-weight: 900; line-height: 1.04; letter-spacing: -2.5px;
+      margin-bottom: 28px;
+    }
+    .grad { background: linear-gradient(125deg, var(--teal) 0%, var(--cyan) 45%, var(--purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub {
+      font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); line-height: 1.65;
+      max-width: 660px; margin: 0 auto 52px; font-weight: 400;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-lg {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #07091a; font-weight: 800; font-size: 16px;
+      padding: 17px 38px; border-radius: 10px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+    }
+    .btn-lg:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,196,180,.4); }
+    .btn-ghost {
+      background: transparent; color: var(--white); font-weight: 600; font-size: 16px;
+      padding: 17px 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.15);
+      text-decoration: none; transition: all .2s;
+    }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* ─── STATS BAR ───────────────────────────────────────────── */
+    .stats-bar {
+      background: rgba(255,255,255,.03);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 44px 48px;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; text-align: center;
+    }
+    .stat-n {
+      font-size: 38px; font-weight: 900; letter-spacing: -1px; line-height: 1;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 8px;
+    }
+    .stat-l { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    /* ─── SHARED SECTION ──────────────────────────────────────── */
+    .section { padding: 108px 48px; }
+    .section.dark { background: var(--bg2); }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px;
+      color: var(--teal); margin-bottom: 18px;
+    }
+    .tag::before { content:''; width: 24px; height: 2px; background: var(--teal); display: block; }
+    h2 {
+      font-size: clamp(32px,4.5vw,54px); font-weight: 900;
+      letter-spacing: -1.5px; line-height: 1.08; margin-bottom: 20px;
+    }
+    .sub { font-size: 18px; color: var(--muted); line-height: 1.7; max-width: 620px; }
+    .center { text-align: center; }
+    .center .sub { margin: 0 auto; }
+
+    /* ─── PROBLEM ─────────────────────────────────────────────── */
+    .prob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 64px; }
+    .pain-list { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+    .pain-item { display: flex; gap: 18px; align-items: flex-start; }
+    .pain-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(239,68,68,.09); border: 1px solid rgba(239,68,68,.18);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .pain-item h4 { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+    .pain-item p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .prob-callout {
+      background: linear-gradient(135deg, rgba(139,53,214,.1), rgba(26,41,128,.12));
+      border: 1px solid rgba(139,53,214,.2); border-radius: 20px; padding: 44px;
+    }
+    .callout-q {
+      font-size: 22px; font-weight: 700; line-height: 1.45; margin-bottom: 24px; color: var(--white);
+    }
+    .callout-q em { color: var(--teal); font-style: normal; }
+    .callout-p { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 32px; }
+    .check-list { display: flex; flex-direction: column; gap: 14px; }
+    .check-item { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; }
+    .check-box {
+      width: 34px; height: 34px; flex-shrink: 0;
+      background: rgba(0,196,180,.12); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal); font-size: 14px; font-weight: 700;
+    }
+
+    /* ─── AUTOMATE GRID ───────────────────────────────────────── */
+    .auto-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 64px; }
+    .auto-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 34px; position: relative;
+      overflow: hidden; transition: transform .3s, border-color .3s, background .3s;
+    }
+    .auto-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--purple));
+      transform: scaleX(0); transition: transform .35s; transform-origin: left;
+    }
+    .auto-card:hover { transform: translateY(-5px); border-color: rgba(0,196,180,.2); background: rgba(255,255,255,.065); }
+    .auto-card:hover::after { transform: scaleX(1); }
+    .card-ico {
+      width: 54px; height: 54px; border-radius: 14px; font-size: 24px;
+      background: linear-gradient(135deg, rgba(0,196,180,.14), rgba(41,171,226,.14));
+      display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
+    }
+    .auto-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .auto-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+    .chip {
+      background: rgba(0,196,180,.07); border: 1px solid rgba(0,196,180,.14);
+      color: var(--teal); font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 100px;
+    }
+
+    /* ─── STEPS ───────────────────────────────────────────────── */
+    .steps-row {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 48px;
+      margin-top: 64px; position: relative;
+    }
+    .steps-row::before {
+      content: ''; position: absolute; top: 38px;
+      left: calc(16.6% + 38px); right: calc(16.6% + 38px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal), var(--purple), var(--teal));
+      opacity: .25;
+    }
+    .step { text-align: center; }
+    .step-num {
+      width: 76px; height: 76px; border-radius: 50%;
+      font-size: 26px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 26px; position: relative; z-index: 1;
+    }
+    .step:nth-child(1) .step-num { background: linear-gradient(135deg, var(--teal), var(--cyan)); color: #07091a; }
+    .step:nth-child(2) .step-num { background: linear-gradient(135deg, var(--purple), var(--violet)); color: #fff; }
+    .step:nth-child(3) .step-num { background: linear-gradient(135deg, var(--cyan), var(--navy)); color: #fff; }
+    .step h3 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .step p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+
+    /* ─── RESULTS ─────────────────────────────────────────────── */
+    .results-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 2px; margin-top: 64px;
+      background: var(--border); border-radius: 20px; overflow: hidden;
+    }
+    .result-item { background: var(--bg2); padding: 52px 28px; text-align: center; }
+    .result-n {
+      font-size: 58px; font-weight: 900; letter-spacing: -2px; line-height: 1;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 14px;
+    }
+    .result-l { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .result-s { font-size: 13px; color: var(--muted); }
+
+    /* ─── WHO ─────────────────────────────────────────────────── */
+    .for-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 64px; }
+    .for-card {
+      background: linear-gradient(145deg, rgba(0,196,180,.055), rgba(139,53,214,.055));
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 40px 32px; text-align: center;
+      transition: transform .3s, border-color .3s;
+    }
+    .for-card:hover { transform: translateY(-4px); border-color: rgba(0,196,180,.2); }
+    .for-ico {
+      width: 68px; height: 68px; border-radius: 50%; font-size: 30px;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 22px;
+    }
+    .for-card:nth-child(1) .for-ico { background: rgba(0,196,180,.12); }
+    .for-card:nth-child(2) .for-ico { background: rgba(139,53,214,.12); }
+    .for-card:nth-child(3) .for-ico { background: rgba(41,171,226,.12); }
+    .for-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .for-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ─── FAQ ─────────────────────────────────────────────────── */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+    .faq-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 30px;
+      transition: border-color .2s;
+    }
+    .faq-card:hover { border-color: rgba(0,196,180,.2); }
+    .faq-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .faq-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ─── CTA ─────────────────────────────────────────────────── */
+    .cta-section {
+      position: relative; overflow: hidden; padding: 120px 48px;
+      border-top: 1px solid var(--border);
+    }
+    .cta-bg-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,
+        rgba(0,196,180,.06) 0%, rgba(139,53,214,.06) 50%, rgba(41,171,226,.06) 100%);
+    }
+    .cta-grid-lines {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(0,196,180,.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0,196,180,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .cta-inner { position: relative; z-index: 1; text-align: center; max-width: 720px; margin: 0 auto; }
+    .cta-inner h2 { margin-bottom: 20px; }
+    .cta-inner .sub { margin: 0 auto 44px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .email-in {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px; padding: 17px 20px; color: #fff;
+      font-size: 15px; font-family: inherit; width: 290px; outline: none;
+      transition: border-color .2s;
+    }
+    .email-in:focus { border-color: var(--teal); }
+    .email-in::placeholder { color: rgba(255,255,255,.3); }
+    .cta-note { font-size: 13px; color: var(--muted); }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 64px 48px 40px; }
+    .foot-inner { max-width: 1100px; margin: 0 auto; }
+    .foot-top {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 64px;
+      padding-bottom: 44px; border-bottom: 1px solid var(--border); margin-bottom: 36px;
+    }
+    .foot-brand-name {
+      font-size: 22px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 14px;
+      background: linear-gradient(125deg, var(--teal), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .foot-brand-name span { -webkit-text-fill-color: rgba(255,255,255,.35); }
+    .foot-brand p { font-size: 14px; color: var(--muted); line-height: 1.75; max-width: 300px; }
+    .foot-col h4 {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--muted); margin-bottom: 20px;
+    }
+    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .foot-col a { font-size: 14px; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+    .foot-col a:hover { color: var(--teal); }
+    .foot-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; color: var(--muted);
+    }
+    .foot-bottom a { color: var(--teal); text-decoration: none; }
+
+    /* ─── ANIMATIONS ──────────────────────────────────────────── */
+    .fu { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .fu.in { opacity: 1; transform: translateY(0); }
+    .fu.d1 { transition-delay: .1s; }
+    .fu.d2 { transition-delay: .2s; }
+    .fu.d3 { transition-delay: .3s; }
+    .fu.d4 { transition-delay: .4s; }
+    .fu.d5 { transition-delay: .5s; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      nav { padding: 16px 24px; }
+      .section { padding: 80px 24px; }
+      .hero-btns { justify-content: center; }
+      .stats-inner { grid-template-columns: repeat(3,1fr); }
+      .prob-grid { grid-template-columns: 1fr; gap: 48px; }
+      .auto-grid { grid-template-columns: 1fr 1fr; }
+      .steps-row { grid-template-columns: 1fr; gap: 40px; }
+      .steps-row::before { display: none; }
+      .results-grid { grid-template-columns: repeat(2,1fr); }
+      .for-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .foot-top { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media (max-width: 640px) {
+      h1 { letter-spacing: -1.5px; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .auto-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr 1fr; }
+      .hero-btns, .cta-row { flex-direction: column; align-items: center; }
+      .email-in { width: 100%; max-width: 340px; }
+      .foot-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="mark.png" alt="pointB">
+  </a>
+  <a href="#contact" class="nav-cta">Book a Free Audit →</a>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="grid-lines"></div>
+    <div class="diag diag-1"></div>
+    <div class="diag diag-2"></div>
+    <div class="diag diag-3"></div>
+    <div class="glow-a"></div>
+    <div class="glow-b"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="pill"><span class="pill-dot"></span>AI Marketing Automation — Available Now</div>
+      <h1>Your marketing.<br><span class="grad">Finally automated.</span></h1>
+      <p class="hero-sub">pointB builds AI-powered marketing engines that generate content, qualify leads, nurture pipelines and optimise campaigns — while your team focuses on what only humans can do.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-lg">Get Your Free AI Marketing Audit →</a>
+        <a href="#how" class="btn-ghost">See How It Works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ──────────────────────────────────────────────────── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="fu"><div class="stat-n">10hrs</div><div class="stat-l">saved per marketer<br>every single week</div></div>
+    <div class="fu d1"><div class="stat-n">75%</div><div class="stat-l">faster campaign<br>launch times</div></div>
+    <div class="fu d2"><div class="stat-n">47%</div><div class="stat-l">better click-through<br>rates on average</div></div>
+    <div class="fu d3"><div class="stat-n">544%</div><div class="stat-l">average ROI on<br>AI marketing spend</div></div>
+    <div class="fu d4"><div class="stat-n">88%</div><div class="stat-l">of marketers now<br>use AI tools daily</div></div>
+  </div>
+</div>
+
+<!-- ── PROBLEM ────────────────────────────────────────────────────── -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="prob-grid">
+      <div>
+        <span class="tag">The Problem</span>
+        <h2>Your marketing team is buried in work that shouldn't need humans.</h2>
+        <p class="sub" style="margin-bottom:44px;">The modern marketing function demands C-level output from every person. Campaigns, content, data, ads, email, SEO — all at once, all the time. Something has to give.</p>
+        <ul class="pain-list">
+          <li class="pain-item fu">
+            <div class="pain-icon">⏱</div>
+            <div>
+              <h4>Drowning in repetitive execution</h4>
+              <p>Scheduling, reporting, content production, follow-up sequences — manual work eating your best people's best hours, every day.</p>
+            </div>
+          </li>
+          <li class="pain-item fu d1">
+            <div class="pain-icon">📉</div>
+            <div>
+              <h4>Campaigns built once, never optimised</h4>
+              <p>Static strategies set and forgotten. No real-time learning, no dynamic adjustment — just slow decay while competitors pull ahead.</p>
+            </div>
+          </li>
+          <li class="pain-item fu d2">
+            <div class="pain-icon">🔀</div>
+            <div>
+              <h4>Disconnected tools, no unified intelligence</h4>
+              <p>CRM here, email platform there, social somewhere else. Data siloed everywhere. No single source of truth about what's actually working.</p>
+            </div>
+          </li>
+          <li class="pain-item fu d3">
+            <div class="pain-icon">💸</div>
+            <div>
+              <h4>Budget spent on guesswork</h4>
+              <p>Ad spend allocated on gut feel and last month's report. No predictive signals. No automated reallocation to what's working right now.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="prob-callout fu">
+        <p class="callout-q">"Your competitors aren't working harder than you. They've built a <em>marketing machine</em> that works while they sleep."</p>
+        <p class="callout-p">In 2026, the gap between businesses running AI-powered marketing and those still doing it manually isn't closing — it's accelerating. Every week without automation is a week of compounding competitive disadvantage.</p>
+        <div class="check-list">
+          <div class="check-item"><div class="check-box">✓</div>93% of marketers create content faster with AI</div>
+          <div class="check-item"><div class="check-box">✓</div>27% faster sales cycles with AI-powered analytics</div>
+          <div class="check-item"><div class="check-box">✓</div>76% of companies are ROI-positive within year one</div>
+          <div class="check-item"><div class="check-box">✓</div>Average payback period: under 6 months</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOLUTION ───────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">The Solution</span>
+      <h2>We build your AI marketing engine</h2>
+      <p class="sub">pointB designs, deploys and runs AI-powered systems that automate the full marketing function — giving your business enterprise-level output at a fraction of the cost.</p>
+    </div>
+    <div class="auto-grid">
+      <div class="auto-card fu">
+        <div class="card-ico">✍️</div>
+        <h3>Content at Scale</h3>
+        <p>AI-generated blog posts, social content, email copy, ad creative and video scripts — on-brand, on-strategy, produced in minutes not weeks.</p>
+        <div class="chips">
+          <span class="chip">Blog & SEO</span><span class="chip">Social</span>
+          <span class="chip">Email Copy</span><span class="chip">Ad Creative</span>
+        </div>
+      </div>
+      <div class="auto-card fu d1">
+        <div class="card-ico">🎯</div>
+        <h3>Lead Generation & Scoring</h3>
+        <p>Predictive AI scores every inbound lead, prioritises follow-up and ensures your sales team only speaks to people who are actually ready to buy.</p>
+        <div class="chips">
+          <span class="chip">Predictive Scoring</span><span class="chip">Auto Nurture</span><span class="chip">CRM Sync</span>
+        </div>
+      </div>
+      <div class="auto-card fu d2">
+        <div class="card-ico">📧</div>
+        <h3>Email Marketing Automation</h3>
+        <p>Hyper-personalised sequences that adapt to real behaviour. The right message, the right person, at exactly the right moment — sent automatically.</p>
+        <div class="chips">
+          <span class="chip">Personalisation</span><span class="chip">Behavioural Triggers</span><span class="chip">A/B Testing</span>
+        </div>
+      </div>
+      <div class="auto-card fu">
+        <div class="card-ico">📊</div>
+        <h3>Campaign Optimisation</h3>
+        <p>Self-optimising campaigns that monitor performance in real time, shift budget to top performers and adjust bidding — continuously, without human input.</p>
+        <div class="chips">
+          <span class="chip">Paid Media</span><span class="chip">Smart Bidding</span><span class="chip">Budget Allocation</span>
+        </div>
+      </div>
+      <div class="auto-card fu d1">
+        <div class="card-ico">💬</div>
+        <h3>Conversational AI & Chatbots</h3>
+        <p>AI-powered chat captures, qualifies and books leads 24/7. Natural conversation, intelligent routing, seamless handoff to your team when it counts.</p>
+        <div class="chips">
+          <span class="chip">Lead Capture</span><span class="chip">Qualification</span><span class="chip">Booking</span>
+        </div>
+      </div>
+      <div class="auto-card fu d2">
+        <div class="card-ico">📈</div>
+        <h3>Analytics & Reporting</h3>
+        <p>Unified AI dashboards that connect every channel, attribute revenue accurately and surface the insights that drive decisions — delivered automatically.</p>
+        <div class="chips">
+          <span class="chip">Attribution</span><span class="chip">Forecasting</span><span class="chip">Auto-Reports</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────────── -->
+<section class="section dark" id="how">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">The Process</span>
+      <h2>Up and running in 3 steps</h2>
+      <p class="sub">No six-month enterprise rollout. No painful migrations. We get your AI marketing engine live and delivering results fast.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step fu">
+        <div class="step-num">1</div>
+        <h3>AI Marketing Audit</h3>
+        <p>We map your entire marketing function — every workflow, tool and touch point — identifying exactly what AI can automate, accelerate or eliminate. You leave with a clear blueprint.</p>
+      </div>
+      <div class="step fu d1">
+        <div class="step-num">2</div>
+        <h3>Build Your Engine</h3>
+        <p>We design and deploy your custom AI marketing stack — connecting your existing tools, configuring automation workflows and training systems on your brand voice and audience data.</p>
+      </div>
+      <div class="step fu d2">
+        <div class="step-num">3</div>
+        <h3>Launch & Compound</h3>
+        <p>Your marketing runs. We monitor, refine and expand the system continuously — adding new automations as your business grows and the AI builds an ever-deeper understanding of what works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESULTS ────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">The Numbers</span>
+      <h2>What AI marketing actually delivers</h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-item fu">
+        <div class="result-n">10×</div>
+        <div class="result-l">Content Output</div>
+        <div class="result-s">More produced with the same team</div>
+      </div>
+      <div class="result-item fu d1">
+        <div class="result-n">42%</div>
+        <div class="result-l">Higher Conversions</div>
+        <div class="result-s">From personalised email automation</div>
+      </div>
+      <div class="result-item fu d2">
+        <div class="result-n">30%</div>
+        <div class="result-l">Better Retention</div>
+        <div class="result-s">Via AI customer journey mapping</div>
+      </div>
+      <div class="result-item fu d3">
+        <div class="result-n">&lt;6mo</div>
+        <div class="result-l">Payback Period</div>
+        <div class="result-s">76% ROI-positive in year one</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IT'S FOR ───────────────────────────────────────────────── -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">Who It's For</span>
+      <h2>Built for businesses that are serious about growth</h2>
+      <p class="sub">If you're scaling and marketing can't keep pace, this is built for you.</p>
+    </div>
+    <div class="for-grid">
+      <div class="for-card fu">
+        <div class="for-ico">🏢</div>
+        <h3>Mid-Market Companies</h3>
+        <p>You've outgrown the scrappy startup phase but aren't ready to build a 10-person marketing department. AI gives you enterprise-level output on a lean, focused team.</p>
+      </div>
+      <div class="for-card fu d1">
+        <div class="for-ico">🚀</div>
+        <h3>Scale-Up Businesses</h3>
+        <p>Revenue is growing but marketing is the bottleneck. You need systems that scale with you — not more headcount every time the pipeline doubles.</p>
+      </div>
+      <div class="for-card fu d2">
+        <div class="for-ico">🎯</div>
+        <h3>Overloaded Marketing Teams</h3>
+        <p>Your team is talented but buried in execution. Automate the repetitive, free them for strategy — and watch performance compound month after month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <span class="tag">Questions</span>
+    <h2>What you're probably wondering</h2>
+    <div class="faq-grid">
+      <div class="faq-card fu">
+        <h4>Do we need to replace our existing tools?</h4>
+        <p>Almost certainly not. We build on top of your existing stack — connecting and orchestrating the tools you already use. Think of it as adding an intelligent layer, not a painful rip-and-replace.</p>
+      </div>
+      <div class="faq-card fu d1">
+        <h4>How quickly will we see results?</h4>
+        <p>Most clients see meaningful time savings within the first two weeks. Lead quality and campaign improvements typically show within 60–90 days as the AI builds enough data to optimise properly.</p>
+      </div>
+      <div class="faq-card fu">
+        <h4>Will our content still sound like us?</h4>
+        <p>Absolutely. We train every system on your brand voice, tone guidelines and historical content. Output is refined until it genuinely sounds like your best people wrote it — because in a sense, it did.</p>
+      </div>
+      <div class="faq-card fu d1">
+        <h4>What if the AI gets something wrong?</h4>
+        <p>We build human review into every workflow where it matters. AI handles volume and speed; your team maintains strategic oversight. Nothing brand-critical goes live without approval.</p>
+      </div>
+      <div class="faq-card fu">
+        <h4>Does this work for B2B and B2C?</h4>
+        <p>Both. We've built systems for complex B2B sales cycles with long nurture sequences and for high-volume B2C businesses needing personalisation at scale. The architecture adapts to your model.</p>
+      </div>
+      <div class="faq-card fu d1">
+        <h4>How does pricing work?</h4>
+        <p>We work on a fixed monthly retainer based on the scope of your AI marketing engine. No per-seat fees, no usage charges. We'll scope it clearly in your free audit — no obligation, no surprises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────── -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg-grad"></div>
+  <div class="cta-grid-lines"></div>
+  <div class="wrap">
+    <div class="cta-inner">
+      <span class="tag" style="justify-content:center; display:flex;">Get Started</span>
+      <h2>Ready to give your marketing an AI backbone?</h2>
+      <p class="sub">Book a free 45-minute AI Marketing Audit. We'll map your current function, show you exactly what can be automated and model the impact on your business. No commitment required.</p>
+      <div class="cta-row">
+        <input type="email" class="email-in" placeholder="Your work email address">
+        <a href="mailto:dylan@pointbmarketing.com.au" class="btn-lg">Book My Free Audit →</a>
+      </div>
+      <p class="cta-note">Or call us directly — <a href="tel:0450324576" style="color:var(--teal)">0450 324 576</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="foot-brand-name">pointB <span>MARKETING</span></div>
+        <p>AI-powered marketing systems for businesses serious about growth. We build the engine. You drive the results.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:dylan@pointbmarketing.com.au">dylan@pointbmarketing.com.au</a></li>
+          <li><a href="tel:0450324576">0450 324 576</a></li>
+          <li><a href="#">Unit 3, 35 Maryvale St, Toowong QLD 4066</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">AI Content Automation</a></li>
+          <li><a href="#">Lead Generation Systems</a></li>
+          <li><a href="#">Email Marketing Automation</a></li>
+          <li><a href="#">Campaign Optimisation</a></li>
+          <li><a href="#">Conversational AI</a></li>
+          <li><a href="#">Marketing Analytics</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 pointB Marketing. All rights reserved.</span>
+      <a href="https://www.pointbmarketing.com.au">www.pointbmarketing.com.au</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll-in animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
